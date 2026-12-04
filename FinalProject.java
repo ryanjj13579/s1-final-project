@@ -8,7 +8,7 @@ import java.awt.*;
 import javax.swing.*;
 import java.awt.event.*;
 
-public class FinalProject extends JPanel implements MouseMotionListener {
+public class FinalProject extends JPanel implements MouseMotionListener, MouseListener, ActionListener{
     private int highScore;
     private int numStrokes = 0;
 
@@ -18,7 +18,7 @@ public class FinalProject extends JPanel implements MouseMotionListener {
     private double ballY = 250;
     private int ballRadius = 10;
     private double vx = 0;
-    private double vy = 0
+    private double vy = 0;
 
     //Draging and Aiming
     private boolean isDragging = false;
@@ -33,9 +33,6 @@ public class FinalProject extends JPanel implements MouseMotionListener {
     //Mouse tracking numbers
     private int MouseX = 100;
     private int MouseY = 250;
-    private int prevMouseX = 100;
-    private int prevMouseY = 250;
-    private double mouseSpeed = 0;
     private Timer gameTimer;
     
     public FinalProject(int Highscore){
@@ -54,8 +51,6 @@ public class FinalProject extends JPanel implements MouseMotionListener {
         gameTimer.start();
     
     }
-    
-    public void Movement()
 
     public void paintComponent(Graphics g){
         ballX += vx;
@@ -70,19 +65,70 @@ public class FinalProject extends JPanel implements MouseMotionListener {
 
         //AimLine
         if(isDragging){
-            
+            g.setColor(Color.GRAY);
+            g.drawLine((int)ballX, (int)ballY, MouseX, MouseY);
         }
+        
 
     }
 
     public void mouseMoved (MouseEvent event){
-        if (vx == 0 && vy == 0){
-
-        }
         MouseX = event.getX();
         MouseY = event.getY();
         repaint();
+        
     }
 
-    
+    public void mousePressed(MouseEvent event){
+        // gameTimer.start();
+        // while(gameTimer != 0){
+        //     repaint();
+        // }
+        if(vx==0 && vy == 0 && (Math.pow(Math.pow(MouseX-ballX,2)+Math.pow(MouseY-ballY,2),0.5)<=10)){
+            isDragging = true;
+            MouseX = event.getX();
+            MouseY = event.getY();
+            mousePower(event);
+        }
+    }
+
+    public void mousePower(MouseEvent event){
+            this.vx = -(MouseX - ballX)*0.01;
+            this.vy = -(MouseY - ballY)*0.01;
+            
+            repaint();
+    }
+
+
+    public void mouseDragged(MouseEvent event ){
+
+        mouseMoved(event);
+
+    }
+
+    public void mouseReleased(MouseEvent event){
+        if(isDragging){
+            isDragging = false;
+            mousePower(event);
+            numStrokes++;
+            
+        }
+    }
+
+    public void mouseClicked(MouseEvent event){
+        
+    }
+
+    public void mouseEntered(MouseEvent event){}
+
+    public void mouseExited(MouseEvent event){}
+    public static void main(String[] args) {
+        new FinalProject(0);
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        
+    }
 }
+    
