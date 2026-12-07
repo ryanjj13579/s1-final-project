@@ -49,15 +49,13 @@ public class FinalProject extends JPanel implements MouseMotionListener, MouseLi
 
         gameTimer = new Timer(16, this);
         gameTimer.start();
-    
+        
     }
 
     public void paintComponent(Graphics g){
-        ballX += vx;
-        ballY += vy;
         //Hole
         g.setColor(Color.BLACK);
-        g.fillOval(HoleX - HoleRadius, HoleY - HoleRadius , HoleRadius, HoleRadius * 2);
+        g.fillOval(HoleX - HoleRadius, HoleY - HoleRadius , HoleRadius*2, HoleRadius * 2);
 
         //Ball
         g.setColor(Color.RED);
@@ -88,13 +86,12 @@ public class FinalProject extends JPanel implements MouseMotionListener, MouseLi
             isDragging = true;
             MouseX = event.getX();
             MouseY = event.getY();
-            mousePower(event);
         }
     }
 
     public void mousePower(MouseEvent event){
-            this.vx = -(MouseX - ballX)*0.01;
-            this.vy = -(MouseY - ballY)*0.01;
+            this.vx = -(MouseX - ballX)*0.07;
+            this.vy = -(MouseY - ballY)*0.07;
             
             repaint();
     }
@@ -128,7 +125,27 @@ public class FinalProject extends JPanel implements MouseMotionListener, MouseLi
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        
+        ballX += vx;
+        ballY += vy;
+
+        vx*= 0.98;
+        vy*= 0.98;
+        if(Math.abs(vx)<0.05 && Math.abs(vy)<0.05 ){
+            vx = 0;
+            vy = 0;
     }
+    
+    while (ballX != HoleX && ballY != HoleY){
+        if (Math.abs(ballX - HoleX) <= 50 && Math.abs(ballY - HoleY) <=50){
+            vx=0;
+            vy=0;
+            ballX = HoleX;
+            ballY= HoleY;
+            System.out.println(numStrokes);
+        }
+        numStrokes++;
+    }
+    repaint();
+}
 }
     
