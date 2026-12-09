@@ -40,7 +40,7 @@ public class FinalProject extends JPanel implements MouseMotionListener, MouseLi
         this.numStrokes = 0;
 
         JFrame myFrame = new JFrame();
-        myFrame.setSize(1000,1000);
+        myFrame.setSize(800,600);
         myFrame.add(this);
         myFrame.setVisible(true);
 
@@ -49,11 +49,28 @@ public class FinalProject extends JPanel implements MouseMotionListener, MouseLi
 
         gameTimer = new Timer(16, this);
         gameTimer.start();
+
+        
         
     }
 
+    
     public void paintComponent(Graphics g){
         //Hole
+        super.paintComponent(g);
+
+
+        // Background
+        g.setColor(new Color(100, 180, 90));
+        g.fillRect(0, 0, getWidth(), getHeight());
+
+        // Boundaries (brown walls)
+        g.setColor(new Color(80, 45, 20));
+        g.fillRect(20, 20, getWidth() - 40, 15); // Top
+        g.fillRect(20, getHeight() - 35, getWidth() - 40, 15); // Bottom
+        g.fillRect(20, 20, 15, getHeight() - 40); // Left
+        g.fillRect(getWidth() - 35, 20, 15, getHeight() - 40); // Right
+
         g.setColor(Color.BLACK);
         g.fillOval(HoleX - HoleRadius, HoleY - HoleRadius , HoleRadius*2, HoleRadius * 2);
 
@@ -82,16 +99,16 @@ public class FinalProject extends JPanel implements MouseMotionListener, MouseLi
         // while(gameTimer != 0){
         //     repaint();
         // }
+        MouseX = event.getX();
+        MouseY = event.getY();
         if(vx==0 && vy == 0 && (Math.pow(Math.pow(MouseX-ballX,2)+Math.pow(MouseY-ballY,2),0.5)<=10)){
             isDragging = true;
-            MouseX = event.getX();
-            MouseY = event.getY();
+           
         }
     }
 
     public void mousePower(MouseEvent event){
-            this.vx = -(MouseX - ballX)*0.07;
-            this.vy = -(MouseY - ballY)*0.07;
+            
             
             repaint();
     }
@@ -105,10 +122,17 @@ public class FinalProject extends JPanel implements MouseMotionListener, MouseLi
 
     public void mouseReleased(MouseEvent event){
         if(isDragging){
+            MouseX = event.getX();
+            MouseY = event.getY();
+
             isDragging = false;
-            mousePower(event);
+
+            this.vx = -(MouseX - ballX)*0.07;
+            this.vy = -(MouseY - ballY)*0.07;
             numStrokes++;
-            
+
+            repaint();
+
         }
     }
 
@@ -125,27 +149,59 @@ public class FinalProject extends JPanel implements MouseMotionListener, MouseLi
 
     @Override
     public void actionPerformed(ActionEvent e) {
+        
+    if (vx != 0 || vy != 0) {
+
+        
         ballX += vx;
         ballY += vy;
 
-        vx*= 0.98;
-        vy*= 0.98;
-        if(Math.abs(vx)<0.05 && Math.abs(vy)<0.05 ){
+        
+        vx *= 0.98;
+        vy *= 0.98;
+
+        
+        if (Math.abs(vx) < 0.05 && Math.abs(vy) < 0.05) {
+
             vx = 0;
             vy = 0;
-    }
-    
-    while (ballX != HoleX && ballY != HoleY){
-        if (Math.abs(ballX - HoleX) <= 50 && Math.abs(ballY - HoleY) <=50){
-            vx=0;
-            vy=0;
-            ballX = HoleX;
-            ballY= HoleY;
-            System.out.println(numStrokes);
         }
-        numStrokes++;
+
+        
+        double distance = Math.hypot(ballX - HoleX, ballY - HoleY);
+
+        if (distance <= HoleRadius + ballRadius) {
+
+            vx = 0;
+            vy = 0;
+
+            ballX = HoleX;
+            ballY = HoleY;
+
+            System.out.println("Strokes: " + numStrokes);
+        }
+    }
+
+    //(800 by 600) distance = 35 from the outer boundaries
+    if (ballX - ballRadius <= 35){
+        vx = -vx;
+        ballX = 35 + ballRadius;
+    }
+    if (ballX + ballRadius >= 765){
+        vx = -vx;
+        ballX = 765 - ballRadius;
+    }
+    if (ballY - ballRadius <= 35){
+        vy = -vy;
+        ballY = 35 + ballRadius;
+    }
+    if(ballY + ballRadius >= 565){
+        vy = -vy;
+        ballY = 565 - ballRadius;
     }
     repaint();
 }
 }
-    
+
+
+
