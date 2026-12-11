@@ -7,6 +7,7 @@ import java.awt.Color;
 import java.awt.*;
 import javax.swing.*;
 import java.awt.event.*;
+import java.util.Random;
 
 public class FinalProject extends JPanel implements MouseMotionListener, MouseListener, ActionListener{
     private int highScore;
@@ -26,8 +27,8 @@ public class FinalProject extends JPanel implements MouseMotionListener, MouseLi
     private int dragY;
 
     //Hole Position
-    private int HoleX = 650;
-    private int HoleY = 250;
+    private int HoleX;
+    private int HoleY;
     private int HoleRadius = 16;
     
     //Mouse tracking numbers
@@ -46,7 +47,8 @@ public class FinalProject extends JPanel implements MouseMotionListener, MouseLi
 
         addMouseListener(this);
         addMouseMotionListener(this);
-
+        HoleX = (int)(Math.random()*500) + 200;
+        HoleY = (int)(Math.random()*200) + 100;
         gameTimer = new Timer(16, this);
         gameTimer.start();
 
@@ -70,7 +72,6 @@ public class FinalProject extends JPanel implements MouseMotionListener, MouseLi
         g.fillRect(20, getHeight() - 35, getWidth() - 40, 15); // Bottom
         g.fillRect(20, 20, 15, getHeight() - 40); // Left
         g.fillRect(getWidth() - 35, 20, 15, getHeight() - 40); // Right
-
         g.setColor(Color.BLACK);
         g.fillOval(HoleX - HoleRadius, HoleY - HoleRadius , HoleRadius*2, HoleRadius * 2);
 
@@ -170,7 +171,7 @@ public class FinalProject extends JPanel implements MouseMotionListener, MouseLi
         
         double distance = Math.hypot(ballX - HoleX, ballY - HoleY);
 
-        if (distance <= HoleRadius + ballRadius) {
+        if (distance <= HoleRadius) {
 
             vx = 0;
             vy = 0;
