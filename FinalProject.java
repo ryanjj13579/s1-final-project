@@ -34,7 +34,7 @@ public class FinalProject extends JPanel implements MouseMotionListener, MouseLi
     //Mouse tracking numbers
     private int MouseX = 100;
     private int MouseY = 250;
-    private Timer gameTimer;
+    private Timer gameTimer; 
     
     public FinalProject(int Highscore){
         this.highScore = Highscore;
